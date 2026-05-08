@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ofsted 2025 — Inclusion in Further Education & Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1b2a;
+    --ink-mid: #2c3e5b;
+    --ink-light: #4a6080;
+    --teal: #0a7e69;
+    --teal-bg: #e2f4f0;
+    --teal-mid: #14a88d;
+    --amber: #c97a0e;
+    --amber-bg: #fef5e4;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --green: #166534;
+    --green-bg: #f0fdf4;
+    --green-mid: #16a34a;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --border: #dde3ec;
+    --surface: #f7f9fc;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --text-muted: #5c7194;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(10,126,105,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -70px; left: -70px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(109,40,217,0.12);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--teal); color: white;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 14px;
+    border-radius: 100px; margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 5vw, 3rem);
+    color: white; line-height: 1.2; margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em { color: #4dd9bb; font-style: italic; }
+  .hero p {
+    font-size: 1rem; color: rgba(255,255,255,0.72);
+    max-width: 580px; margin: 0 auto 2rem;
+    position: relative; z-index: 1;
+  }
+  .hero-chips {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .hero-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.82rem; padding: 6px 14px; border-radius: 100px;
+  }
+  .hero-chip strong { color: #4dd9bb; }
+
+  /* TABS */
+  .tab-nav {
+    background: white; border-bottom: 1.5px solid var(--border);
+    display: flex; justify-content: center;
+    overflow-x: auto; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(13,27,42,0.07);
+  }
+  .tab-btn {
+    padding: 1rem 1.35rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+    color: var(--text-muted); background: none; border: none;
+    border-bottom: 3px solid transparent; margin-bottom: -1.5px;
+    cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--teal); }
+  .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: none; }
+  .tab-btn.active .tab-dot { display: block; }
+
+  /* MAIN */
+  main { max-width: 920px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-intro { margin-bottom: 2rem; }
+  .section-intro h2 {
+    font-family: 'Fraunces', serif; font-size: 1.75rem;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .section-intro p { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* CALLOUT */
+  .callout {
+    border-radius: var(--radius); padding: 1rem 1.25rem;
+    margin: 1.25rem 0; display: flex; gap: 0.75rem;
+    align-items: flex-start; font-size: 0.9rem; line-height: 1.65;
+  }
+  .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .callout.info { background: var(--blue-bg); color: #1e3a8a; border-left: 3px solid #3b82f6; }
+  .callout.tip { background: var(--teal-bg); color: var(--teal); border-left: 3px solid var(--teal-mid); }
+  .callout.warn { background: var(--amber-bg); color: #78350f; border-left: 3px solid #f59e0b; }
+  .callout.source { background: var(--purple-bg); color: #4c1d95; border-left: 3px solid #7c3aed; }
+
+  /* OVERVIEW CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .feat-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    border-top: 3px solid var(--teal);
+  }
+  .feat-card .icon {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--teal-bg); display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; margin-bottom: 0.9rem;
+  }
+  .feat-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .feat-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* PROVISION TYPE PILLS */
+  .provision-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 1.5rem;
+  }
+  .pill {
+    font-size: 0.78rem; font-weight: 600; padding: 5px 13px;
+    border-radius: 100px; white-space: nowrap;
+  }
+  .pill-teal { background: var(--teal-bg); color: var(--teal); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+
+  /* GRADE TABLE */
+  .grade-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+  .grade-table th {
+    text-align: left; font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); padding: 8px 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .grade-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .grade-table tr:last-child td { border-bottom: none; }
+  .grade-table tr { cursor: pointer; transition: background 0.15s; }
+  .grade-table tr:hover td { background: var(--surface); }
+  .grade-badge {
+    display: inline-block; font-size: 0.78rem; font-weight: 700;
+    padding: 4px 11px; border-radius: 100px; white-space: nowrap;
+  }
+  .g-exceptional { background: #dcfce7; color: #14532d; }
+  .g-strong { background: #e0f2fe; color: #075985; }
+  .g-expected { background: #fef9c3; color: #713f12; }
+  .g-needs { background: #ffedd5; color: #7c2d12; }
+  .g-urgent { background: #fee2e2; color: #7f1d1d; }
+  .grade-desc { color: var(--ink); line-height: 1.55; }
+  .grade-expand {
+    margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);
+    display: none; line-height: 1.6;
+  }
+  .grade-expand.open { display: block; }
+  .grade-expand ul { padding-left: 1.2rem; margin-top: 4px; }
+  .grade-expand ul li { margin-bottom: 3px; }
+
+  /* ACCORDION */
+  .accordion { margin-bottom: 2rem; }
+  .acc-item { background: white; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.65rem; overflow: hidden; }
+  .acc-hdr {
+    width: 100%; background: none; border: none; padding: 1.1rem 1.4rem;
+    text-align: left; cursor: pointer; display: flex;
+    align-items: center; justify-content: space-between; gap: 1rem;
+    font-family: 'DM Sans', sans-serif; transition: background 0.15s;
+  }
+  .acc-hdr:hover { background: var(--surface); }
+  .acc-left { display: flex; align-items: center; gap: 10px; }
+  .acc-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+  .acc-title { font-size: 0.93rem; font-weight: 600; color: var(--ink); }
+  .acc-chevron { font-size: 1rem; color: var(--text-muted); transition: transform 0.25s; flex-shrink: 0; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.38s ease; }
+  .acc-inner { padding: 0 1.4rem 1.4rem; border-top: 1px solid var(--border); }
+  .acc-inner p { font-size: 0.875rem; color: var(--ink-light); line-height: 1.7; margin-top: 1rem; }
+  .acc-inner p + p { margin-top: 0.6rem; }
+
+  /* TOOLKIT QUOTE */
+  .toolkit-quote {
+    background: var(--purple-bg); border-left: 3px solid #7c3aed;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.9rem 1.1rem; margin: 1rem 0;
+    font-size: 0.85rem; color: #4c1d95; font-style: italic; line-height: 1.65;
+  }
+  .toolkit-quote cite { display: block; margin-top: 6px; font-style: normal; font-weight: 600; font-size: 0.78rem; color: var(--purple); }
+
+  /* EXAMPLE GRIDS */
+  .eg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  @media(max-width: 600px) { .eg-grid { grid-template-columns: 1fr; } }
+  .eg-box { border-radius: var(--radius); padding: 1.1rem 1.25rem; border: 1px solid transparent; }
+  .eg-box.strong { background: var(--green-bg); border-color: #bbf7d0; }
+  .eg-box.weak { background: var(--red-bg); border-color: #fecaca; }
+  .eg-box .eg-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 5px; }
+  .eg-box.strong .eg-label { color: var(--green); }
+  .eg-box.weak .eg-label { color: var(--red); }
+  .eg-box ul { list-style: none; padding: 0; }
+  .eg-box ul li { font-size: 0.875rem; line-height: 1.6; padding: 3px 0 3px 1.3rem; position: relative; color: var(--ink); }
+  .eg-box ul li::before { position: absolute; left: 0; font-weight: 700; }
+  .eg-box.strong ul li::before { content: '✓'; color: var(--green-mid); }
+  .eg-box.weak ul li::before { content: '✗'; color: #ef4444; }
+
+  /* SCENARIOS */
+  .scenario {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .scenario-hdr { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .s-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .s-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .s-sub { font-size: 0.8rem; color: var(--text-muted); }
+  .s-body {
+    font-size: 0.875rem; color: var(--ink-light); line-height: 1.7;
+    background: var(--surface); border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem; margin-bottom: 1rem;
+    border-left: 3px solid var(--border); font-style: italic;
+  }
+  .s-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { padding: 0.55rem 1.15rem; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; border: 1.5px solid; transition: all 0.15s; }
+  .btn-strong { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+  .btn-expected { background: #fef9c3; border-color: #fde047; color: #713f12; }
+  .btn-needs { background: #ffedd5; border-color: #fdba74; color: #7c2d12; }
+  .s-verdict { display: none; border-radius: var(--radius-sm); padding: 1rem 1.2rem; font-size: 0.875rem; line-height: 1.7; margin-top: 0.75rem; }
+  .s-verdict.show { display: block; }
+  .s-verdict.strong { background: var(--green-bg); border-left: 3px solid var(--green-mid); }
+  .s-verdict.expected { background: #fef9c3; border-left: 3px solid #eab308; }
+  .s-verdict.needs { background: var(--amber-bg); border-left: 3px solid #f59e0b; }
+
+  /* QUIZ */
+  .qz-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; font-size: 0.875rem; color: var(--text-muted); }
+  .qz-bar-out { flex: 1; height: 5px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .qz-bar-in { height: 100%; background: var(--teal); border-radius: 100px; transition: width 0.4s ease; }
+  .qz-q { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1.25rem; }
+  .qz-num { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .qz-text { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 1rem; line-height: 1.5; }
+  .qz-opts { display: flex; flex-direction: column; gap: 7px; }
+  .qz-opt { padding: 0.7rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.875rem; color: var(--ink); background: white; text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .qz-opt:hover { border-color: var(--ink-light); background: var(--surface); }
+  .qz-opt.correct { background: var(--green-bg); border-color: #86efac; color: var(--green); font-weight: 500; }
+  .qz-opt.incorrect { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
+  .qz-opt.disabled { cursor: default; pointer-events: none; }
+  .qz-fb { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.875rem; line-height: 1.65; display: none; }
+  .qz-fb.show { display: block; }
+  .qz-fb.correct { background: var(--green-bg); color: var(--green); border-left: 3px solid var(--green-mid); }
+  .qz-fb.incorrect { background: var(--red-bg); color: var(--red); border-left: 3px solid #ef4444; }
+  .score-banner { background: var(--ink); color: white; border-radius: var(--radius); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+  .score-banner.show { display: block; }
+  .score-num { font-family: 'Fraunces', serif; font-size: 3rem; color: #4dd9bb; display: block; margin-bottom: 0.25rem; }
+  .score-banner p { color: rgba(255,255,255,0.72); font-size: 0.95rem; }
+
+  /* CHECKLIST */
+  .cl-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .cl-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--text-muted); padding: 1.25rem 0 0.25rem; }
+  .cl-cat:first-child { padding-top: 0; }
+  .cl-list { list-style: none; padding: 0; }
+  .cl-item { display: flex; align-items: flex-start; gap: 12px; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; line-height: 1.6; }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-box { width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; margin-top: 2px; background: white; }
+  .cl-box.checked { background: var(--teal); border-color: var(--teal); color: white; }
+  .cl-box.checked::after { content: '✓'; font-size: 0.78rem; font-weight: 700; }
+  .cl-text { flex: 1; color: var(--ink); }
+  .cl-text.done { color: var(--text-muted); text-decoration: line-through; }
+  .cl-progress-text { font-size: 0.875rem; color: var(--text-muted); margin-top: 1rem; text-align: right; }
+
+  /* LEARNER GROUP TAGS */
+  .group-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 100px; margin: 2px; }
+
+  footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); background: white; margin-top: 2rem; }
+
+  @media(max-width:640px){ .tab-btn{ padding:.75rem .9rem; font-size:.8rem; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-badge">📋 FE &amp; Skills Toolkit — November 2025</span>
+  <h1>Inclusion in<br><em>Further Education &amp; Skills</em></h1>
+  <p>A staff learning guide based on the Ofsted Further Education and Skills Inspection Toolkit (updated 9 September 2025).</p>
+  <div class="hero-chips">
+    <span class="hero-chip"><strong>Whole-provider</strong> evaluation area</span>
+    <span class="hero-chip"><strong>5-point</strong> grading scale</span>
+    <span class="hero-chip">Replaces the old <strong>handbook</strong></span>
+    <span class="hero-chip">Applies to <strong>all FE &amp; skills</strong> providers</span>
+  </div>
+</div>
+
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="switchTab('overview')"><span class="tab-dot"></span>Overview</button>
+  <button class="tab-btn" onclick="switchTab('requirements')"><span class="tab-dot"></span>Requirements</button>
+  <button class="tab-btn" onclick="switchTab('grading')"><span class="tab-dot"></span>Grading</button>
+  <button class="tab-btn" onclick="switchTab('examples')"><span class="tab-dot"></span>Strong Practice</button>
+  <button class="tab-btn" onclick="switchTab('scenarios')"><span class="tab-dot"></span>Scenarios</button>
+  <button class="tab-btn" onclick="switchTab('quiz')"><span class="tab-dot"></span>Knowledge Check</button>
+  <button class="tab-btn" onclick="switchTab('checklist')"><span class="tab-dot"></span>Action Checklist</button>
+</nav>
+
+<main>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview" class="section active">
+  <div class="section-intro">
+    <h2>What is the inclusion evaluation area?</h2>
+    <p>Under the new FE and Skills Inspection Toolkit, inclusion is a <strong>whole-provider level</strong> evaluation area with its own separate grade.</p>
+  </div>
+
+  <div class="callout source">
+    <span class="callout-icon">📄</span>
+    <div>All content on this page is drawn directly from the <strong>Ofsted Further Education and Skills Inspection Toolkit</strong>, updated 9 September 2025, and effective from 10 November 2025. This replaced the previous FE and Skills Inspection Handbook.</div>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <div><strong>Key change:</strong> The old inspection handbook has been replaced by the new Inspection Toolkit. Inclusion is now graded as a standalone whole-provider evaluation area — separate from curriculum, achievement, and participation &amp; development.</div>
+  </div>
+
+  <h3 style="font-size:1rem;font-weight:600;color:var(--ink);margin:1.5rem 0 0.75rem;">Who does the inclusion evaluation area focus on?</h3>
+  <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:0.75rem;">The toolkit is explicit about which learner groups inclusion judgements must account for:</p>
+
+  <div class="provision-row">
+    <span class="pill pill-teal">Disadvantaged learners</span>
+    <span class="pill pill-amber">Learners with SEND</span>
+    <span class="pill pill-blue">High needs learners</span>
+    <span class="pill pill-purple">Known to social care</span>
+    <span class="pill pill-green">Known to youth justice</span>
+    <span class="pill pill-amber">Previously NEET</span>
+    <span class="pill pill-teal">Without Level 2 English/maths</span>
+    <span class="pill pill-blue">Care leavers</span>
+  </div>
+
+  <div class="toolkit-quote">
+    "Disadvantaged" refers to learners and apprentices who have been eligible for free school meals in the past 6 years and those from low-income families.
+    <cite>— FE and Skills Inspection Toolkit, 2025</cite>
+  </div>
+
+  <div class="card-grid" style="margin-top:1.5rem;">
+    <div class="feat-card">
+      <div class="icon">🏛️</div>
+      <h3>Whole-provider level</h3>
+      <p>Inclusion is assessed at the whole-provider level alongside safeguarding, leadership &amp; governance, and (for colleges) contribution to skills needs. It is not judged per provision type.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">🎓</div>
+      <h3>Applies to all provision types</h3>
+      <p>Whether your setting delivers education programmes for young people, adult learning, apprenticeships, or high-needs provision — inclusion is assessed across all of it.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">📊</div>
+      <h3>Evidence-based judgements</h3>
+      <p>Inspectors will not ask for documents prepared for inspection. They gather first-hand evidence through professional conversation, observation, and your everyday documentation.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">🔁</div>
+      <h3>The graduated approach</h3>
+      <p>The toolkit centres the "assess, plan, do, review" cycle. Inspectors will look for this to be embedded in practice, not just referenced in policy.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <div><strong>For apprenticeship providers:</strong> Inclusion applies to your apprentices in their workplaces too. Inspectors will look at whether support needs are communicated to employers and whether reasonable adjustments are made in work settings, not just on your premises.</div>
+  </div>
+</section>
+
+<!-- ===== REQUIREMENTS ===== -->
+<section id="requirements" class="section">
+  <div class="section-intro">
+    <h2>What will inspectors look for?</h2>
+    <p>The toolkit sets out four key evidence-gathering areas. Expand each to see the specific questions inspectors will be asking.</p>
+  </div>
+
+  <div class="callout source">
+    <span class="callout-icon">📄</span>
+    <div>The four factors below are taken directly from the toolkit's inclusion evidence-gathering framework: identifying and assessing needs; supporting disadvantaged learners; supporting SEND and high needs; and supporting learners who face barriers.</div>
+  </div>
+
+  <div class="accordion">
+
+    <div class="acc-item" id="a1">
+      <button class="acc-hdr" onclick="toggleAcc('a1')">
+        <div class="acc-left">
+          <span class="acc-tag" style="background:var(--teal-bg);color:var(--teal);">Identification</span>
+          <span class="acc-title">Identifying and assessing needs, and reducing barriers</span>
+        </div>
+        <span class="acc-chevron">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p>Inspectors will evaluate whether leaders have established a culture in which staff understand the range of barriers learners and apprentices may face — including those specific to the local community and context — and work quickly and accurately to identify those facing barriers.</p>
+          <p>They will check that learners receive effective support, that external specialists are consulted and their advice implemented, and that <strong>reasonable adjustments</strong> are made in line with the Equality Act 2010 and the SEND Code of Practice.</p>
+          <div class="toolkit-quote">
+            "Leaders make sure learners and apprentices receive effective support, consult with external specialists and implement their advice as necessary, and ensure that appropriate reasonable adjustments are made in accordance with the Equality Act 2010 and the SEND Code of Practice."
+            <cite>— FE and Skills Inspection Toolkit, 2025</cite>
+          </div>
+          <div class="eg-grid">
+            <div class="eg-box strong">
+              <div class="eg-label">✓ Inspectors want to see</div>
+              <ul>
+                <li>Proactive identification systems — not just reactive referral</li>
+                <li>Accessible and regularly reviewed accessibility planning</li>
+                <li>Clear evidence that external specialist advice is acted on</li>
+                <li>Any alternative settings (work placements, subcontractors) checked for suitability</li>
+              </ul>
+            </div>
+            <div class="eg-box weak">
+              <div class="eg-label">✗ Red flags for inspectors</div>
+              <ul>
+                <li>Needs only identified when a learner is already failing</li>
+                <li>Accessibility plans that exist on paper but aren't reviewed</li>
+                <li>Specialist referrals made but advice not followed up</li>
+                <li>Work placements with no check that reasonable adjustments are in place</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="a2">
+      <button class="acc-hdr" onclick="toggleAcc('a2')">
+        <div class="acc-left">
+          <span class="acc-tag" style="background:var(--amber-bg);color:var(--amber);">Disadvantage</span>
+          <span class="acc-title">Supporting disadvantaged learners and apprentices</span>
+        </div>
+        <span class="acc-chevron">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p>Inspectors will evaluate whether leaders have a <em>secure understanding</em> of their disadvantaged learners' needs and use appropriate evidence to inform approaches. An inclusion strategy alone is not sufficient — leaders must demonstrate it is delivered, monitored, and adapted based on impact.</p>
+          <p>Critically, the toolkit requires that approaches have a <strong>positive impact on learners' achievement and/or well-being</strong> — not just that they exist.</p>
+          <div class="eg-grid">
+            <div class="eg-box strong">
+              <div class="eg-label">✓ Strong practice</div>
+              <ul>
+                <li>Inclusion strategy linked to clearly evidenced outcomes for disadvantaged learners</li>
+                <li>Regular monitoring of impact — with data to show what is and isn't working</li>
+                <li>Staff trained and supported to deliver the strategy effectively</li>
+                <li>Proactive adaptations made when approaches aren't working</li>
+              </ul>
+            </div>
+            <div class="eg-box weak">
+              <div class="eg-label">✗ Weak practice</div>
+              <ul>
+                <li>An inclusion strategy exists but staff are unaware of it</li>
+                <li>Funding (e.g. high-needs, bursary) used generically rather than for specific learners</li>
+                <li>No evidence that the strategy has improved achievement or well-being</li>
+                <li>Leaders cannot explain impact with specific examples or data</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="a3">
+      <button class="acc-hdr" onclick="toggleAcc('a3')">
+        <div class="acc-left">
+          <span class="acc-tag" style="background:var(--blue-bg);color:var(--blue);">SEND &amp; High Needs</span>
+          <span class="acc-title">Supporting learners and apprentices with SEND and high needs</span>
+        </div>
+        <span class="acc-chevron">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p>This is a high-scrutiny area. Inspectors will look for a leader — though not necessarily a formally titled SENCo — who is experienced and exercises sufficient leadership over SEND and high needs provision. They must ensure that the <strong>graduated approach</strong> (assess, plan, do, review) is effectively implemented.</p>
+          <div class="toolkit-quote">
+            "While there is no requirement for a provider to appoint a SENCo or similar SEND specialist, it is likely that a member of staff will be appointed to coordinate provision and support for learners and apprentices with educational needs."
+            <cite>— FE and Skills Inspection Toolkit, 2025</cite>
+          </div>
+          <p>Inspectors will specifically look for evidence that learners with SEND make progress and that <strong>expectations are not lowered</strong>. They will also check whether the provider plays its role in the local area partnership's strategy for SEND learners.</p>
+          <div class="eg-grid">
+            <div class="eg-box strong">
+              <div class="eg-label">✓ Strong SEND practice</div>
+              <ul>
+                <li>An experienced leader coordinates SEND — and has real authority to act</li>
+                <li>Emerging and changing needs identified quickly and accurately</li>
+                <li>Graduated approach embedded in everyday teaching and training</li>
+                <li>SEND learners make progress; high expectations are maintained throughout</li>
+                <li>Reasonable adjustments made to environment and wider offer</li>
+                <li>Clear role in local area partnership's SEND strategy</li>
+              </ul>
+            </div>
+            <div class="eg-box weak">
+              <div class="eg-label">✗ Weak SEND practice</div>
+              <ul>
+                <li>SEND coordination is administrative only — no strategic leadership</li>
+                <li>Staff inconsistently implement the graduated approach</li>
+                <li>High needs funding not used for the learners it is intended for</li>
+                <li>Expectations informally reduced for SEND learners</li>
+                <li>No engagement with local area SEND partnership</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="a4">
+      <button class="acc-hdr" onclick="toggleAcc('a4')">
+        <div class="acc-left">
+          <span class="acc-tag" style="background:var(--purple-bg);color:var(--purple);">Social Care</span>
+          <span class="acc-title">Supporting learners known (or previously known) to social care</span>
+        </div>
+        <span class="acc-chevron">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p>Inspectors will look at whether a designated, appropriately experienced staff member supports learners who are looked-after children. These learners must have a <strong>personal education plan</strong> with high-quality support to improve progress and achievement.</p>
+          <p>Leaders must work with social workers, personal advisers and multi-agency partners — and share information with the local authority, including for statutory assessments. This is a legal duty, not a recommendation.</p>
+          <div class="eg-grid">
+            <div class="eg-box strong">
+              <div class="eg-label">✓ Strong practice</div>
+              <ul>
+                <li>Named designated teacher/responsible person for looked-after learners</li>
+                <li>Personal education plans are active, reviewed, and improving outcomes</li>
+                <li>Effective multi-agency working with social workers and personal advisers</li>
+                <li>Information shared with local authority for statutory assessments</li>
+              </ul>
+            </div>
+            <div class="eg-box weak">
+              <div class="eg-label">✗ Weak practice</div>
+              <ul>
+                <li>No identified responsible person for looked-after learners</li>
+                <li>Personal education plans exist but are not actively used or reviewed</li>
+                <li>Limited or no contact with social workers or multi-agency partners</li>
+                <li>Care-experienced learners unknown to wider staff team</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" id="a5">
+      <button class="acc-hdr" onclick="toggleAcc('a5')">
+        <div class="acc-left">
+          <span class="acc-tag" style="background:var(--green-bg);color:var(--green);">Barriers</span>
+          <span class="acc-title">Supporting learners who face barriers to learning and/or well-being</span>
+        </div>
+        <span class="acc-chevron">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p>This is a broad but important area. Inspectors will evaluate whether leaders are <em>alert</em> to emerging and changing needs — and can quickly identify learners at risk of disengaging due to changing circumstances or deteriorating well-being.</p>
+          <p>The toolkit specifically expects leaders to be <strong>knowledgeable about local community issues</strong> that might affect learners, and to have access to specialist organisations that can reduce barriers.</p>
+          <div class="toolkit-quote">
+            "Leaders are alert to learners' and apprentices' emerging and changing needs and can quickly identify those who are at risk of not attending or engaging in their learning programmes as a result of a change in their circumstances."
+            <cite>— FE and Skills Inspection Toolkit, 2025</cite>
+          </div>
+          <div class="callout warn" style="margin-top:1rem;">
+            <span class="callout-icon">⚠</span>
+            <div><strong>Previously NEET learners</strong> are explicitly named as a group inspectors focus on. Providers should be able to explain specific approaches to supporting learners returning from NEET status.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== GRADING ===== -->
+<section id="grading" class="section">
+  <div class="section-intro">
+    <h2>The inclusion grading standards</h2>
+    <p>The toolkit sets out five grades for the inclusion evaluation area. Click any row to see the specific criteria from the toolkit.</p>
+  </div>
+
+  <div class="callout source">
+    <span class="callout-icon">📄</span>
+    <div>The grade descriptors below are taken directly from pages 14–16 of the FE and Skills Inspection Toolkit (September 2025). They describe <em>what inspectors will see</em> at each grade level.</div>
+  </div>
+
+  <table class="grade-table">
+    <thead>
+      <tr>
+        <th style="width:160px;">Grade</th>
+        <th>What this means</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr onclick="toggleGrade('g-exc')">
+        <td><span class="grade-badge g-exceptional">⭐ Exceptional</span></td>
+        <td>
+          <div class="grade-desc">The strong standard has been met AND inclusion has been sustained over time at the highest level.</div>
+          <div class="grade-expand" id="g-exc">
+            <ul>
+              <li>Barriers to learning and/or well-being for <em>all</em> learners are reduced exceptionally well to ensure highly positive outcomes</li>
+              <li>Leaders' actions have a <strong>transformational impact</strong> on how well all learners achieve and thrive and feel that they belong</li>
+              <li>No significant areas for improvement that leaders have not already prioritised</li>
+              <li>Providers at this level are expected to share best practice externally to support system-wide improvement</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+
+      <tr onclick="toggleGrade('g-str')">
+        <td><span class="grade-badge g-strong">✅ Strong</span></td>
+        <td>
+          <div class="grade-desc">The expected standard has been met AND additional criteria below are all met.</div>
+          <div class="grade-expand" id="g-str">
+            <ul>
+              <li>Leaders establish strategies that <strong>consistently enhance</strong> opportunities for all learners — especially disadvantaged, SEND, social care, NEET, and those without Level 2 English/maths</li>
+              <li>Barriers to learning are reduced <strong>swiftly and consistently</strong>; support is systematically reviewed and adapted</li>
+              <li>Leaders <strong>carefully monitor progress</strong> of all learners, making good use of data</li>
+              <li>Leaders consistently identify when additional support is no longer required — preparing learners to become more independent</li>
+              <li>Inclusion is <strong>embedded in organisational culture</strong> and has a significant, consistent impact</li>
+              <li>Proactive, evidence-informed adaptations to inclusion strategy have consistently positive impact</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+
+      <tr onclick="toggleGrade('g-exp')">
+        <td><span class="grade-badge g-expected">📈 Expected Standard</span></td>
+        <td>
+          <div class="grade-desc">All of the following apply — this is the baseline that all providers must meet.</div>
+          <div class="grade-expand" id="g-exp">
+            <ul>
+              <li>A culture in which learners' needs are met and learners feel <strong>welcome and supported</strong> to fulfil their potential</li>
+              <li>Learning and support needs are <strong>quickly and accurately identified</strong>; programmes adapted when needs emerge or change</li>
+              <li>An appropriate <strong>graduated approach</strong> (assess, plan, do, review) is in place; staff receive suitable training to implement it</li>
+              <li>Leaders take appropriate action for the period of need without lowering expectations</li>
+              <li>A qualified and experienced SEND lead exercises sufficient leadership to make a positive difference</li>
+              <li>Use of alternative settings (work placements, subcontractors) is suitable and meets learners' needs</li>
+              <li>Personal education plans for care-experienced learners help to improve learning and/or well-being</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+
+      <tr onclick="toggleGrade('g-nee')">
+        <td><span class="grade-badge g-needs">⚠️ Needs Attention</span></td>
+        <td>
+          <div class="grade-desc">The expected standard has not been met. One or more of these apply:</div>
+          <div class="grade-expand" id="g-nee">
+            <ul>
+              <li>Leaders have only <strong>recently started</strong> to take appropriate action to identify needs and reduce barriers</li>
+              <li><strong>Inconsistent practices</strong> have a negative impact on a particular group of learners or apprentices</li>
+              <li>Leaders' actions — including use of high needs funding — do <strong>not have the positive impact</strong> intended</li>
+              <li>Staff do not receive <strong>necessary training</strong> to identify and support learners' needs</li>
+              <li>Leaders do not share information about needs with staff at subcontracted or work placement settings, leading to negative impact</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+
+      <tr onclick="toggleGrade('g-urg')">
+        <td><span class="grade-badge g-urgent">🔴 Urgent Improvement</span></td>
+        <td>
+          <div class="grade-desc">Any one of these applies — requires immediate and substantial action:</div>
+          <div class="grade-expand" id="g-urg">
+            <ul>
+              <li>Leaders do not identify and assess learners' needs effectively, <strong>and/or</strong> identification does not have a meaningful impact on provision</li>
+              <li>Leaders do <strong>not take into account</strong> the needs of their learners — especially disadvantaged, SEND, social care, those facing barriers, or those without Level 2 English/maths</li>
+              <li>Leaders are <strong>not using dedicated funding</strong> (e.g. high needs) to support the learners it is intended for</li>
+              <li>Leaders do not meet <strong>statutory requirements</strong> for learners who receive high needs funding, with significantly negative impact on learning and/or well-being</li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <div>The <strong>Expected Standard</strong> is the minimum. To achieve <strong>Strong</strong>, leaders must demonstrate that inclusion is <em>embedded in culture</em>, not just meeting requirements. Evidence of proactive, data-informed adaptation is the key differentiator.</div>
+  </div>
+</section>
+
+<!-- ===== STRONG PRACTICE ===== -->
+<section id="examples" class="section">
+  <div class="section-intro">
+    <h2>What does strong look like in FE?</h2>
+    <p>Examples of what the toolkit's "strong" and "exceptional" standards translate to in practice across different parts of an FE and skills provider.</p>
+  </div>
+
+  <h3 style="font-size:1rem;font-weight:600;color:var(--ink);margin:0 0 0.75rem;">In the classroom, workshop, or training room</h3>
+  <div class="eg-grid">
+    <div class="eg-box strong">
+      <div class="eg-label">✓ Strong practice</div>
+      <ul>
+        <li>Teacher/trainer knows which learners have SEND and what reasonable adjustments are in place before the session begins</li>
+        <li>Resources are pre-prepared with scaffolding for learners who need it — not created on the spot</li>
+        <li>Learner with anxiety has an agreed, discreet check-in mechanism known to the tutor</li>
+        <li>High expectations maintained for all learners — differentiation supports access, not reduced challenge</li>
+        <li>Disadvantaged learners participate fully; barriers to equipment, kit, or materials are addressed by the provider</li>
+      </ul>
+    </div>
+    <div class="eg-box weak">
+      <div class="eg-label">✗ Developing practice</div>
+      <ul>
+        <li>Tutor unaware a learner has an EHC plan or what adjustments have been agreed</li>
+        <li>SEND learner given a simplified, reduced task rather than appropriate support to access the same outcome</li>
+        <li>No support offered to learner struggling due to anxiety; behaviour labelled as disengagement</li>
+        <li>Disadvantaged learner excluded from activity due to cost with no alternative offered</li>
+        <li>Support worker sits with learner but has no brief or plan from the tutor</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;font-weight:600;color:var(--ink);margin:1.75rem 0 0.75rem;">In the graduated approach — assess, plan, do, review</h3>
+  <div class="eg-grid">
+    <div class="eg-box strong">
+      <div class="eg-label">✓ Strong graduated approach</div>
+      <ul>
+        <li>Needs assessed accurately at enrolment — not just at the start of provision but reviewed regularly</li>
+        <li>A clear, written plan is in place for each learner with additional needs — known to all relevant staff</li>
+        <li>Support is actively delivered and monitored; not just documented</li>
+        <li>Reviews are scheduled, happen on time, and genuinely adapt the support based on impact</li>
+        <li>When additional support is no longer needed, this is recognised and learners are supported toward independence</li>
+      </ul>
+    </div>
+    <div class="eg-box weak">
+      <div class="eg-label">✗ Weak graduated approach</div>
+      <ul>
+        <li>Assessment happens once at enrolment and is never reviewed</li>
+        <li>Plans exist but tutors say they don't know what's in them</li>
+        <li>Reviews are missed or tick-box exercises with no real adaptation</li>
+        <li>Support continues unchanged even when it isn't making a difference</li>
+        <li>No mechanism to reduce or step down support as learners progress</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;font-weight:600;color:var(--ink);margin:1.75rem 0 0.75rem;">In the workplace and on work placements (apprenticeships)</h3>
+  <div class="eg-grid">
+    <div class="eg-box strong">
+      <div class="eg-label">✓ Strong practice — apprenticeships</div>
+      <ul>
+        <li>Employer is informed of agreed reasonable adjustments before the apprentice starts</li>
+        <li>Inclusion needs are discussed at tripartite reviews between provider, employer, and apprentice</li>
+        <li>Provider checks that work placement settings are suitable and safe for learners with additional needs</li>
+        <li>Adjustments in the workplace are reviewed alongside off-the-job training provision</li>
+        <li>Apprentices with SEND or high needs are not placed without an appropriate support plan</li>
+      </ul>
+    </div>
+    <div class="eg-box weak">
+      <div class="eg-label">✗ Weak practice — apprenticeships</div>
+      <ul>
+        <li>Reasonable adjustments agreed by the provider but never communicated to the employer</li>
+        <li>Apprentice's SEND needs not discussed at review meetings</li>
+        <li>No check that the workplace can accommodate agreed adjustments</li>
+        <li>Apprentice struggling in the workplace; provider not alert to this between reviews</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;font-weight:600;color:var(--ink);margin:1.75rem 0 0.75rem;">Leadership and strategic oversight</h3>
+  <div class="eg-grid">
+    <div class="eg-box strong">
+      <div class="eg-label">✓ Strong leadership</div>
+      <ul>
+        <li>Leaders review disaggregated data regularly — broken down by SEND, disadvantage, and other groups</li>
+        <li>Inclusion strategy is monitored for impact, not just existence</li>
+        <li>Staff receive regular, meaningful CPD on identifying and meeting learner needs</li>
+        <li>Leaders can give concrete, recent examples of how they adapted provision based on evidence</li>
+        <li>High needs funding is clearly traceable to specific learners and demonstrable impact</li>
+      </ul>
+    </div>
+    <div class="eg-box weak">
+      <div class="eg-label">✗ Weak leadership</div>
+      <ul>
+        <li>Inclusion strategy reviewed annually at best — no mid-year adaptation</li>
+        <li>Data reviewed in aggregate only; groups not disaggregated</li>
+        <li>CPD on inclusion is ad hoc or one-off, not systematic</li>
+        <li>Leaders cannot trace high needs funding to specific outcomes</li>
+        <li>Inclusion seen as the responsibility of one coordinator, not the whole provider</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top:1.5rem;">
+    <span class="callout-icon">💡</span>
+    <div>The toolkit's <strong>exceptional</strong> grade requires that strong practice has been <em>sustained over time</em> and that it has had a <em>transformational</em> impact on achievement, belonging, and thriving. Inspectors will look for longitudinal evidence, not just current-year data.</div>
+  </div>
+</section>
+
+<!-- ===== SCENARIOS ===== -->
+<section id="scenarios" class="section">
+  <div class="section-intro">
+    <h2>Spot the practice</h2>
+    <p>Each scenario is drawn from realistic FE and skills situations. Decide whether it reflects strong, expected, or needs attention — then reveal the verdict based on the toolkit criteria.</p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-hdr">
+      <div class="s-icon" style="background:var(--teal-bg);">🎓</div>
+      <div>
+        <div class="s-title">Scenario 1: Enrolment and initial assessment</div>
+        <div class="s-sub">A new learner with ADHD joins a Level 2 Engineering programme</div>
+      </div>
+    </div>
+    <div class="s-body">
+      During initial assessment, the programme team identifies that Jaylen has ADHD and an EHC plan. Within the first week, a support plan is drafted with Jaylen's involvement, outlining adjustments: preferential seating, access to movement breaks, extended time for assessments. This is shared with all three of his tutors and his workplace assessor. At his four-week review, one tutor reports the movement breaks aren't working well in the workshop — the plan is updated to use a different approach. Jaylen's line manager at his employer is also briefed on the reasonable adjustments.
+    </div>
+    <div class="s-btns">
+      <button class="btn btn-strong" onclick="reveal('sc1','strong')">Strong</button>
+      <button class="btn btn-expected" onclick="reveal('sc1','expected')">Expected Standard</button>
+      <button class="btn btn-needs" onclick="reveal('sc1','needs')">Needs Attention</button>
+    </div>
+    <div id="sc1" class="s-verdict">
+      <strong>✅ Strong practice — and potentially exceptional.</strong><br><br>
+      This scenario demonstrates the graduated approach working exactly as the toolkit intends. Needs are identified early and accurately, a plan is co-produced with the learner, it is communicated to all relevant staff including the work placement, and — crucially — it is reviewed and <em>adapted</em> when it isn't working. The communication to the employer reflects strong practice for an apprenticeship or work-based route. An inspector would note this as a positive example in a professional conversation with the SEND lead or tutors.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-hdr">
+      <div class="s-icon" style="background:var(--amber-bg);">📊</div>
+      <div>
+        <div class="s-title">Scenario 2: Using data for inclusion</div>
+        <div class="s-sub">Leadership team's half-termly review meeting</div>
+      </div>
+    </div>
+    <div class="s-body">
+      At the half-termly curriculum review, the vice principal presents attendance and achievement data. The figures are shared as whole-cohort percentages. When asked by the quality manager whether disadvantaged learners are on track, the VP notes that the college tracks disadvantaged status at enrolment but says "our systems don't make it easy to split the data that way in-year." There is no discussion of SEND outcomes or learners without Level 2 English or maths. Two learners with high-needs funding are discussed briefly: both are reported as "settled."
+    </div>
+    <div class="s-btns">
+      <button class="btn btn-strong" onclick="reveal('sc2','strong')">Strong</button>
+      <button class="btn btn-expected" onclick="reveal('sc2','expected')">Expected Standard</button>
+      <button class="btn btn-needs" onclick="reveal('sc2','needs')">Needs Attention</button>
+    </div>
+    <div id="sc2" class="s-verdict">
+      <strong>⚠️ Needs Attention — possibly Urgent Improvement.</strong><br><br>
+      The toolkit is explicit: leaders must monitor the progress of specific groups — disadvantaged, SEND, high-needs, those without Level 2 — using good data. Aggregate data alone is insufficient. The fact that the system "doesn't make it easy" to disaggregate is a leadership failure, not a technical one. "Settled" is not a progress measure for high-needs learners. An inspector would be concerned that leaders do not have the data-literacy or systems needed to monitor inclusion effectively — a direct criterion for Needs Attention or Urgent Improvement.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-hdr">
+      <div class="s-icon" style="background:var(--purple-bg);">🏢</div>
+      <div>
+        <div class="s-title">Scenario 3: A learner known to social care</div>
+        <div class="s-sub">Adult learning provision — 19-year-old care leaver</div>
+      </div>
+    </div>
+    <div class="s-body">
+      Amara, 19, is a care leaver enrolled on a Level 1 Employability Skills programme. At enrolment, her personal adviser from the local authority is listed as a contact. The designated person for looked-after learners meets with Amara in week two to agree her personal education plan, which includes goals around attendance, skills progression, and one-to-one mentoring. The designated person sends updates to Amara's personal adviser each half term. When Amara's attendance drops in week six, the designated person contacts both Amara and her PA the same week and arranges additional support.
+    </div>
+    <div class="s-btns">
+      <button class="btn btn-strong" onclick="reveal('sc3','strong')">Strong</button>
+      <button class="btn btn-expected" onclick="reveal('sc3','expected')">Expected Standard</button>
+      <button class="btn btn-needs" onclick="reveal('sc3','needs')">Needs Attention</button>
+    </div>
+    <div id="sc3" class="s-verdict">
+      <strong>✅ Strong practice.</strong><br><br>
+      The toolkit requires a designated, experienced staff member, an active personal education plan, and effective multi-agency working with social workers and personal advisers. All three are evident here. The rapid response to the attendance drop — contacting both the learner and their PA in the same week — reflects exactly the kind of alert, proactive leadership the toolkit describes for this group. An inspector would find this compelling evidence in a professional conversation about how the college supports learners known to social care.
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-hdr">
+      <div class="s-icon" style="background:var(--red-bg);">🔧</div>
+      <div>
+        <div class="s-title">Scenario 4: Subcontracted provision</div>
+        <div class="s-sub">Lead provider using a subcontractor to deliver construction training</div>
+      </div>
+    </div>
+    <div class="s-body">
+      A lead provider subcontracts construction skills training to a local employer. Three of the learners on this programme have SEND — two with dyslexia and one with autism. The lead provider's SEND lead says: "We've sent their learning plans to the subcontractor at the start of the year." When asked whether the subcontractor staff know what adjustments to make day-to-day, and whether there is any monitoring of whether those adjustments are working, the SEND lead is unsure. No joint observation or quality visit to the subcontracted provision has taken place this year.
+    </div>
+    <div class="s-btns">
+      <button class="btn btn-strong" onclick="reveal('sc4','strong')">Strong</button>
+      <button class="btn btn-expected" onclick="reveal('sc4','expected')">Expected Standard</button>
+      <button class="btn btn-needs" onclick="reveal('sc4','needs')">Needs Attention</button>
+    </div>
+    <div id="sc4" class="s-verdict">
+      <strong>⚠️ Needs Attention.</strong><br><br>
+      Sending plans once is not the same as monitoring. The toolkit is explicit: leaders must monitor closely the support learners receive in subcontracted provision. Where this doesn't happen and it has a negative impact on learners, this is a "Needs Attention" indicator. An inspector would note that the lead provider has taken a hands-off approach to SEND in subcontracted settings — a clear gap. Without evidence that adjustments are being implemented and reviewed, the provision cannot meet the Expected Standard, let alone Strong.
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="section">
+  <div class="section-intro">
+    <h2>Knowledge check</h2>
+    <p>Test your understanding of the FE and Skills Inspection Toolkit's inclusion requirements. All questions are based directly on the toolkit.</p>
+  </div>
+
+  <div class="qz-progress">
+    <div class="qz-bar-out"><div class="qz-bar-in" id="qBar" style="width:0%"></div></div>
+    <span id="qText">0 / 8 answered</span>
+  </div>
+
+  <div class="qz-q" data-q="1">
+    <div class="qz-num">Question 1 of 8</div>
+    <div class="qz-text">In the FE and Skills Inspection Toolkit, is inclusion assessed at the whole-provider level or at the individual provision-type level?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'Inclusion is a whole-provider evaluation area — like safeguarding and leadership. It is not broken down by provision type, unlike curriculum, achievement, and participation &amp; development.')">At the individual provision-type level (e.g. separately for apprenticeships and adult learning)</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! Inclusion is one of the whole-provider level evaluation areas, alongside safeguarding, leadership and governance, and (for colleges) contribution to skills needs. This means the grade reflects practice across all your provision.')">At the whole-provider level</button>
+      <button class="qz-opt" onclick="qa(this,false,'There is no single overall grade in the new framework. The inclusion grade is one of several, and it sits at whole-provider level.')">As part of the overall effectiveness grade only</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="2">
+    <div class="qz-num">Question 2 of 8</div>
+    <div class="qz-text">The toolkit names several specific learner groups that inclusion judgements must account for. Which of the following is explicitly included in the toolkit's list?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'International students are not named as a specific inclusion group in the toolkit, though they may face barriers. The toolkit focuses on disadvantaged, SEND, high-needs, social care, youth justice, NEET, and those without Level 2 English/maths.')">International students</button>
+      <button class="qz-opt" onclick="qa(this,false,'Mature learners are not a named group in the toolkit\'s inclusion framework. Age is not specifically identified — the focus is on disadvantage, SEND, social care, and other named barriers.')">Mature learners over 24</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! Learners known or previously known to youth justice services are explicitly named in the toolkit\'s inclusion evaluation area. This is alongside disadvantaged, SEND, high-needs, social care, NEET, and those without Level 2 English/maths.')">Learners known or previously known to youth justice services</button>
+      <button class="qz-opt" onclick="qa(this,false,'Part-time learners are not specifically named. The toolkit focuses on disadvantaged, SEND, high-needs, social care, youth justice, NEET, and those without Level 2 English/maths.')">Part-time learners</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="3">
+    <div class="qz-num">Question 3 of 8</div>
+    <div class="qz-text">What does the toolkit mean by the "graduated approach" for SEND learners?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'This describes a tiered referral system, not the graduated approach. The graduated approach is a continuous internal cycle for adapting support — assess, plan, do, review.')">A tiered system where learners are referred to external specialists based on need severity</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The toolkit defines the graduated approach as a continuous cycle of assess, plan, do, and review — designed to ensure learners receive an appropriate and evolving level of support. It must be embedded in practice, and staff must be trained to implement it.')">A continuous cycle of assess, plan, do, and review that ensures learners receive an appropriate and evolving level of support</button>
+      <button class="qz-opt" onclick="qa(this,false,'The graduated approach is not about funding thresholds — it\'s about the ongoing cycle of identifying, planning, delivering, and reviewing support for any learner with additional needs.')">A process for determining whether a learner qualifies for high-needs funding</button>
+      <button class="qz-opt" onclick="qa(this,false,'While staff qualifications matter, the graduated approach specifically refers to the assess, plan, do, review cycle for individual learners — not to staff career progression.')">A career development pathway for SEND support staff</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="4">
+    <div class="qz-num">Question 4 of 8</div>
+    <div class="qz-text">Does the toolkit require FE and skills providers to appoint a SENCo (Special Educational Needs Coordinator)?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'This is incorrect. The toolkit explicitly states there is no requirement to appoint a SENCo or similar specialist — though it expects a member of staff to coordinate provision for learners with educational needs.')">Yes — all providers must appoint a qualified SENCo</button>
+      <button class="qz-opt" onclick="qa(this,false,'The toolkit does not say SEND coordination is optional. It expects a member of staff — qualified and experienced — to coordinate support. The title is flexible; the function is not.')">No — SEND coordination is optional for providers with fewer than 50 SEND learners</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The toolkit is clear: there is no requirement to appoint a SENCo specifically. However, it notes that it is likely a member of staff will be appointed to coordinate provision for learners with educational needs — and where this happens, that person must be qualified, experienced, and exercise sufficient leadership to make a positive difference.')">No — but it expects a qualified and experienced leader to coordinate SEND provision, whatever their title</button>
+      <button class="qz-opt" onclick="qa(this,false,'This is not accurate. The toolkit says "it is likely that a member of staff will be appointed to coordinate provision" — implying a strong expectation, even without a formal title requirement.')">No — providers are entirely free to decide how they structure SEND support</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="5">
+    <div class="qz-num">Question 5 of 8</div>
+    <div class="qz-text">A provider uses a subcontractor to deliver part of its provision. Three learners with SEND are on the subcontracted programme. According to the toolkit, what is the lead provider's responsibility?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'This is a common but incorrect assumption. The lead provider remains responsible for the inclusion of all its learners — including those in subcontracted provision. Simply passing on plans is not sufficient.')">The subcontractor takes full responsibility once learners are enrolled with them</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The toolkit is explicit: leaders must ensure that their understanding of learners\' needs is shared with subcontractors and monitored. A lead provider that sends plans once and does no monitoring cannot meet the Expected Standard if this has a negative impact on learners.')">Ensure that learner needs are shared with subcontractors and that the support learners receive there is closely monitored</button>
+      <button class="qz-opt" onclick="qa(this,false,'The toolkit does not require all SEND learners to be placed only at the lead provider\'s site — it requires that any alternative setting is suitable, safe and in learners\' best interests, with needs communicated and monitored.')">Only place SEND learners at the lead provider's main site</button>
+      <button class="qz-opt" onclick="qa(this,false,'Notifying at enrolment is a first step, not sufficient ongoing practice. The toolkit expects ongoing monitoring, not a one-time notification.')">Notify the subcontractor of SEND status at enrolment — after that it is the subcontractor\'s responsibility</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="6">
+    <div class="qz-num">Question 6 of 8</div>
+    <div class="qz-text">What distinguishes a "Strong" inclusion grade from an "Expected Standard" grade, according to the toolkit?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'Having a SENCo is expected at the Expected Standard level. It does not, on its own, differentiate between Expected and Strong.')">The provider has a qualified SENCo in post</button>
+      <button class="qz-opt" onclick="qa(this,false,'Meeting statutory requirements is part of the Expected Standard — not a differentiator for Strong. Strong requires evidence of consistent, proactive impact beyond compliance.')">The provider meets all statutory requirements for high-needs funding</button>
+      <button class="qz-opt" onclick="qa(this,false,'Zero complaints is not a criterion in the toolkit at any grade level. Learner voice matters, but absence of complaints is not a measure of Strong inclusion.')">No formal complaints have been received about inclusion in the past year</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The toolkit describes the Strong standard as requiring consistent, proactive strategies that enhance opportunities for all learners — with inclusion embedded in culture and having a significant, consistent impact. At Expected Standard, needs are met. At Strong, barriers are reduced swiftly, leaders make evidence-informed adaptations, and they prepare learners to become more independent.')">Inclusion is embedded in organisational culture, barriers are reduced consistently and swiftly, and leaders make proactive evidence-informed adaptations</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="7">
+    <div class="qz-num">Question 7 of 8</div>
+    <div class="qz-text">The toolkit requires providers to support the independence of learners with SEND over time. Which statement best reflects this expectation?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'This describes dependence on support, not independence. The toolkit explicitly expects leaders to identify when additional support is no longer required — and to reduce it accordingly.')">SEND learners should receive consistent levels of support throughout their programme to ensure stability</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The Strong standard in the toolkit specifically requires leaders to consistently identify when additional learning support is no longer required or can be reduced, so learners are well prepared to become more independent and move on to the next stage of their learning and employment.')">Leaders should identify when support is no longer needed and reduce it, preparing learners for independence and next steps</button>
+      <button class="qz-opt" onclick="qa(this,false,'This reflects a compliance-only mindset. The toolkit goes beyond meeting statutory requirements — it expects providers to actively support learners toward independence, not simply maintain provision.')">Support should continue as long as the EHC plan or high-needs funding is in place</button>
+      <button class="qz-opt" onclick="qa(this,false,'Transitional support is important, but this does not capture the full expectation. The toolkit looks for ongoing, evolving support decisions — not just a transition event at programme end.')">SEND support should focus on transition planning in the final term of a learner\'s programme</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="qz-q" data-q="8">
+    <div class="qz-num">Question 8 of 8</div>
+    <div class="qz-text">Which of the following would be most likely to result in an "Urgent Improvement" grade for inclusion?</div>
+    <div class="qz-opts">
+      <button class="qz-opt" onclick="qa(this,false,'One gap in CPD, while a concern at Needs Attention level, would not on its own result in an Urgent Improvement grade. Urgent Improvement requires fundamental failures — especially around identification, statutory duties, or misuse of funding.')">A gap in one staff training session on SEND strategies</button>
+      <button class="qz-opt" onclick="qa(this,false,'A delayed review is a concern at Expected Standard or Needs Attention level — but not automatically Urgent Improvement unless it reflects a systemic pattern of failing to identify or respond to needs.')">A learner's graduated approach review being delayed by four weeks</button>
+      <button class="qz-opt" onclick="qa(this,true,'Correct! The toolkit is explicit: if leaders are not using dedicated funding — such as high-needs funding — to support the learners it is intended for, the grade is Urgent Improvement. This is a statutory failure. Similarly, not meeting statutory requirements for high-needs learners, or failing to identify and assess needs in any meaningful way, triggers Urgent Improvement.')">Leaders using high-needs funding on general provision rather than for the specific learners it is intended for</button>
+      <button class="qz-opt" onclick="qa(this,false,'Subcontractor monitoring gaps are a Needs Attention indicator if they have a negative impact on learners. But not all subcontractor monitoring failures reach Urgent Improvement — the key triggers are statutory failures around identification, funding, and high-needs requirements.')">A subcontractor receiving learner plans only once per year</button>
+    </div>
+    <div class="qz-fb"></div>
+  </div>
+
+  <div class="score-banner" id="scoreBanner">
+    <span class="score-num" id="scoreNum">0/8</span>
+    <p id="scoreMsg"></p>
+  </div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section id="checklist" class="section">
+  <div class="section-intro">
+    <h2>Readiness checklist</h2>
+    <p>Based on the toolkit's inclusion evidence-gathering framework. Tick each item to track your progress and identify gaps.</p>
+  </div>
+
+  <div class="cl-card">
+    <p class="cl-cat">Identifying and assessing needs</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Staff understand the range of barriers learners and apprentices may face — including those specific to your community and context</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Needs are identified quickly and accurately — not only when a learner is already failing or withdrawing</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Reasonable adjustments are made in line with the Equality Act 2010 and the SEND Code of Practice</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Accessibility planning meets Equality Act requirements, is implemented effectively, and is reviewed regularly</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">External specialist advice is sought where needed and their recommendations are actually implemented</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Any use of alternative settings (work placements, subcontracted provision) is suitable, safe, and in learners' best interests</span></li>
+    </ul>
+
+    <p class="cl-cat">Disadvantaged learners</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">An inclusion strategy is in place with clear, measurable outcomes for disadvantaged learners</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">The strategy is actively monitored for impact — and adapted when it isn't working</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Staff are trained and supported to deliver the inclusion strategy effectively</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Evidence shows the strategy has a positive impact on disadvantaged learners' achievement and/or well-being</span></li>
+    </ul>
+
+    <p class="cl-cat">SEND and high needs</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">An experienced, qualified leader coordinates SEND provision and has real authority to make a difference</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">The graduated approach (assess, plan, do, review) is embedded in practice — not just documented</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">High expectations are maintained for SEND learners — differentiation supports access, not lower challenge</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">High needs funding is traceable to specific learners with demonstrable impact on their outcomes</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Leaders identify when additional support is no longer needed and reduce it to support learner independence</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">The provider plays an active role in the local area SEND partnership strategy</span></li>
+    </ul>
+
+    <p class="cl-cat">Learners known to social care and other services</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">A designated, experienced staff member supports learners who are looked-after children or care leavers</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Personal education plans are active, reviewed regularly, and evidenced to improve progress and achievement</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Effective multi-agency working is in place — social workers and personal advisers are actively engaged</span></li>
+    </ul>
+
+    <p class="cl-cat">Subcontracted provision and work placements</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Learner needs and agreed adjustments are communicated to staff at subcontracted settings — and monitored, not just sent once</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">For apprenticeships: employers are briefed on reasonable adjustments and this is reviewed at tripartite reviews</span></li>
+    </ul>
+
+    <p class="cl-cat">Leadership and monitoring</p>
+    <ul class="cl-list">
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Data is reviewed disaggregated — by SEND, disadvantage, high needs, and other toolkit groups — not just in aggregate</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Staff across the provider receive regular, meaningful CPD on identifying and meeting learners' needs</span></li>
+      <li class="cl-item"><div class="cl-box" onclick="tick(this)"></div><span class="cl-text">Leaders can give concrete, recent examples of how they have adapted provision based on evidence of inclusion impact</span></li>
+    </ul>
+
+    <p class="cl-progress-text" id="clProgress">0 of 22 items completed</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠</span>
+    <div>Any unchecked items in the SEND and high needs or subcontracted provision sections carry particular risk — these are areas the toolkit flags as potential <strong>Urgent Improvement</strong> triggers if statutory duties are not met.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  All content based on the <strong>Ofsted Further Education and Skills Inspection Toolkit</strong>, updated 9 September 2025, effective from 10 November 2025 (replaces the FE and Skills Inspection Handbook). Source: assets.publishing.service.gov.uk — always refer to the current toolkit for the most up-to-date guidance.
+</footer>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids=['overview','requirements','grading','examples','scenarios','quiz','checklist'];
+  document.querySelectorAll('.tab-btn')[ids.indexOf(id)].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleAcc(id){
+  const item=document.getElementById(id);
+  const body=item.querySelector('.acc-body');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i=>{i.classList.remove('open');i.querySelector('.acc-body').style.maxHeight='0';});
+  if(!open){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+}
+function toggleGrade(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+function reveal(id,type){
+  const v=document.getElementById(id);
+  v.className='s-verdict show '+type;
+  v.previousElementSibling.querySelectorAll('.btn').forEach(b=>{b.style.opacity='0.4';});
+  event.target.style.opacity='1';event.target.style.fontWeight='700';
+}
+let answered={};
+function qa(btn,correct,fb){
+  const q=btn.closest('.qz-q');
+  const n=q.dataset.q;
+  if(answered[n])return;
+  answered[n]=correct;
+  q.querySelectorAll('.qz-opt').forEach(b=>b.classList.add('disabled'));
+  btn.classList.add(correct?'correct':'incorrect');
+  const f=q.querySelector('.qz-fb');
+  f.classList.add('show',correct?'correct':'incorrect');
+  f.innerHTML=(correct?'<strong>Correct!</strong> ':'<strong>Not quite.</strong> ')+fb;
+  const done=Object.keys(answered).length;
+  document.getElementById('qBar').style.width=(done/8*100)+'%';
+  document.getElementById('qText').textContent=done+' / 8 answered';
+  if(done===8){
+    const score=Object.values(answered).filter(v=>v).length;
+    const banner=document.getElementById('scoreBanner');
+    banner.classList.add('show');
+    document.getElementById('scoreNum').textContent=score+'/8';
+    const msgs=['Keep revisiting the toolkit sections — focus on grading and requirements.','Good start — review the areas you found tricky, particularly on grading criteria.','Solid understanding — a couple of areas worth revisiting.','Well done! Strong grasp of the toolkit\'s inclusion requirements.','Excellent — you clearly know the FE and Skills Toolkit inside out.'];
+    document.getElementById('scoreMsg').textContent=msgs[score<=2?0:score<=4?1:score<=5?2:score<=6?3:4];
+  }
+}
+function tick(box){
+  box.classList.toggle('checked');
+  box.nextElementSibling.classList.toggle('done');
+  const total=document.querySelectorAll('.cl-box').length;
+  const done=document.querySelectorAll('.cl-box.checked').length;
+  document.getElementById('clProgress').textContent=done+' of '+total+' items completed';
+}
+</script>
+</body>
+</html>
